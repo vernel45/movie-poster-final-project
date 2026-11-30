@@ -5,7 +5,7 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Landing from "./pages/Landing";
 import Movie from "./pages/Movie";
-import MovieDetails from "./pages/MovieDetails";
+import MovieDetails from "./pages/Moviedetails";
 
 function App() {
   return (

@@ -28,6 +28,9 @@ const Movie = () => {
     "Moana 2",
     "Remember the Titans",
     "The Greatest Showman",
+    "Batman",
+    "Spiderman",
+
   ];
   
 

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Search from "../ui/Search";
 import Movies from "./Movies";
 import Filter from "../ui/filter";
-import skeleton from "../ui/skeleton";
+import Skeleton from "../ui/skeleton";
 
 const Movie = () => {
   const [movies, setMovies] = useState([]);
@@ -61,7 +61,7 @@ const Movie = () => {
       return;
     }
 
-    setLoading(false);
+    setLoading(true);
     setError("");
 
     try {
@@ -137,9 +137,11 @@ return (
       />
 
       {loading ? (
-        <p className="movies__message">
-          Loading movies...
-        </p>
+       <div className="movies__list">
+  {Array.from({ length: 15 }, (_, index) => (
+    <Skeleton key={index} />
+  ))}
+</div>
       ) : error ? (
         <p className="movies__message">
           {error}

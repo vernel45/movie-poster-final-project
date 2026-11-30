@@ -16,16 +16,18 @@ const Movie = () => {
     "Aladdin",
     "Frozen",
     "Moana",
-    "Tangled",
+    "The Greatest Showman",
     "Frozen 2",
     "The Little Mermaid",
-    "Encanto",
+    "Remember the Titans",
     "Lilo & Stitch",
     "Inside Out 2",
     "Inside Out",
     "Toy Story",
     "Finding Nemo",
     "Moana 2",
+    "Remember the Titans",
+    "The Greatest Showman",
   ];
   
 
@@ -46,7 +48,7 @@ const Movie = () => {
         (movie) => movie.Response === "True"
       );
 
-      setMovies(validMovies.slice(0, 15));
+      setMovies(validMovies.slice(0, 25));
     } catch (error) {
       setError("Unable to load movies. Please try again.");
     } finally {

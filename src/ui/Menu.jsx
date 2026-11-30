@@ -13,8 +13,12 @@ export default function Menu() {
   }
   return (
     <>
-      <div className="menu" id="menu">
-        <FontAwesomeIcon icon="bars" onClick={openMenu} />
+    <div className="open__menu">
+      <FontAwesomeIcon icon="bars" onClick={openMenu} />
+      <div className="modal">
+        <button className="close__menu" onClick={closeMenu}>
+          <FontAwesomeIcon icon="fa-times" alt="close menu" />
+        </button>
         <div className="menu__links">
           <Link to="/" className="menu__link" onClick={closeMenu}>
             {" "}
@@ -25,6 +29,7 @@ export default function Menu() {
             Find Your Movies{" "}
           </Link>
         </div>
+      </div>
       </div>
     </>
   );

@@ -1,35 +1,34 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React from "react";
+import { Link } from "react-router-dom";
 
-import logo from "../assets/logo.png"
-import Menu from '../ui/Menu'
+import logo from "../assets/logo.png";
+import Menu from "../ui/Menu";
 
 const Nav = () => {
-  return (  
-                      
-    <section id="nav"> 
-   
-     
-   <div className="navbar">
-    
+  return (
+    <section id="nav">
+      <div className="navbar">
+        <div className="logo">
+          <img src={logo} alt="" className="logo__img" />
+        </div>
 
-    <div className="logo">
-        <img src={logo} alt="" className="logo__img" />
-    </div>
+        <div className="nav__links">
+          <Link to="/" className="nav__link">
+            {" "}
+            Home{" "}
+          </Link>
+          <Link to="/movie" className="nav__link">
+            {" "}
+            Find Your Movies{" "}
+          </Link>
+        </div>
 
-         
-          <div className="nav__links">
-            <Link to="/" className="nav__link"> Home </Link>
-            <Link to="/movie" className="nav__link"> Find Your Movies </Link>
-            </div> 
-            
-                     
-         <Menu />
-                        </div>
-       
-            
+        <div className="mobile__menu">
+          <Menu />
+        </div>
+      </div>
     </section>
-  )
-}
+  );
+};
 
 export default Nav;

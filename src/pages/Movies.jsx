@@ -12,15 +12,18 @@ const Movies = ({ movies }) => {
           className="movie__link"
         >
           <div className="movie__card">
+            
             <img
-              src={
-                movie.Poster === "N/A"
-                  ? noPoster
-                  : movie.Poster
-              }
-              alt={movie.Title}
-              className="movie__poster"
-            />
+  src={movie.Poster && movie.Poster !== "N/A" 
+    ? movie.Poster 
+    : noPoster}
+  alt={movie.Title}
+  className="movie__poster"
+  onError={(event) => {
+    event.currentTarget.onerror = null;
+    event.currentTarget.src = noPoster;
+  }}
+/>
 
             <h3 className="movie__title">
               {movie.Title}

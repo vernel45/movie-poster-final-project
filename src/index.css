@@ -404,7 +404,7 @@ body {
 
 .movies__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
   width: 100%;
 }
@@ -493,6 +493,71 @@ body {
 
   .movie__year {
     font-size: 12px;
+  }
+}
+
+/* FILTER */
+
+/* FILTER */
+
+.filter__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.results__title {
+  font-size: 26px;
+  font-weight: 700;
+  color: white;
+}
+
+.filter {
+  width: 220px;
+  padding: 12px 16px;
+  border: 1px solid #943ff7;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, #943ff7, #6113fa);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 0 12px rgba(148, 63, 247, 0.3);
+  transition: all 300ms ease;
+}
+
+.filter:hover {
+  box-shadow: 0 0 20px rgba(148, 63, 247, 0.6);
+}
+
+.filter:focus {
+  border-color: #d946ef;
+}
+
+.filter option {
+  background-color: #171f40;
+  color: white;
+}
+
+/* FILTER RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .filter__container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .filter {
+    width: 100%;
+  }
+
+  .results__title {
+    font-size: 22px;
   }
 }
 

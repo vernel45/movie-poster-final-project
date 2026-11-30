@@ -1,15 +1,15 @@
-
 import React, { useState, useEffect } from "react";
 import Search from "../ui/Search";
 import Movies from "./Movies";
+import Filter from "../ui/filter";
+import skeleton from "../ui/skeleton";
 
 const Movie = () => {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const [filter, setFilter] = useState("default");
   const api = (`https://www.omdbapi.com/?apikey=2ade860f`);
-
   const searchTerms = [
     "The Lion King",
     "Beauty and the Beast",
@@ -17,16 +17,17 @@ const Movie = () => {
     "Frozen",
     "Moana",
     "Tangled",
-    "Cinderella",
+    "Frozen 2",
     "The Little Mermaid",
     "Encanto",
     "Lilo & Stitch",
-    "Mulan",
-    "Pocahontas",
+    "Inside Out 2",
+    "Inside Out",
     "Toy Story",
     "Finding Nemo",
-    "Cars",
+    "Moana 2",
   ];
+  
 
   // Fetch 15 default movies
   async function fetchMovies() {
@@ -60,7 +61,7 @@ const Movie = () => {
       return;
     }
 
-    setLoading(true);
+    setLoading(false);
     setError("");
 
     try {
@@ -85,7 +86,7 @@ const Movie = () => {
           )
       );
 
-      setMovies(uniqueMovies.slice(0, 15));
+      setMovies(uniqueMovies.slice(0, 24));
     } catch (error) {
       setError("Unable to search movies. Please try again.");
     } finally {
@@ -98,25 +99,63 @@ const Movie = () => {
     fetchMovies();
   }, []);
 
-  return (
-    <section id="movies">
-      <div className="movies__container">
+  const filteredMovies = [...movies];
 
-        <Search searchMovies={searchMovies} />
-
-        {loading ? (
-          <p className="movies__message">Loading movies...</p>
-        ) : error ? (
-          <p className="movies__message">{error}</p>
-        ) : movies.length === 0 ? (
-          <p className="movies__message">No movies found.</p>
-        ) : (
-          <Movies movies={movies} />
-        )}
-
-      </div>
-    </section>
+if (filter === "A-Z") {
+  filteredMovies.sort((a, b) =>
+    a.Title.localeCompare(b.Title)
   );
+}
+
+if (filter === "Z-A") {
+  filteredMovies.sort((a, b) =>
+    b.Title.localeCompare(a.Title)
+  );
+}
+
+if (filter === "newest") {
+  filteredMovies.sort((a, b) =>
+    parseInt(b.Year, 10) - parseInt(a.Year, 10)
+  );
+}
+
+if (filter === "oldest") {
+  filteredMovies.sort((a, b) =>
+    parseInt(a.Year, 10) - parseInt(b.Year, 10)
+  );
+}
+
+return (
+  <section id="movies">
+    <div className="movies__container">
+
+      <Search searchMovies={searchMovies} />
+
+      <Filter
+        filter={filter}
+        setFilter={setFilter}
+      />
+
+      {loading ? (
+        <p className="movies__message">
+          Loading movies...
+        </p>
+      ) : error ? (
+        <p className="movies__message">
+          {error}
+        </p>
+      ) : movies.length === 0 ? (
+        <p className="movies__message">
+          No movies found.
+        </p>
+      ) : (
+        <Movies movies={filteredMovies} />
+      )}
+
+    </div>
+  </section>
+);
+  
 };
 
 export default Movie;

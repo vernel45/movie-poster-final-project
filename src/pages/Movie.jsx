@@ -4,11 +4,7 @@ import Movies from "./Movies";
 import Filter from "../ui/filter";
 import Skeleton from "../ui/skeleton";
 
-const Movie = () => {
-  const [movies, setMovies] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [filter, setFilter] = useState("default");
+
   const api = (`https://www.omdbapi.com/?apikey=2ade860f`);
   const searchTerms = [
     "The Lion King",
@@ -33,8 +29,12 @@ const Movie = () => {
 
   ];
   
+const Movie = () => {
+  const [movies, setMovies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState("default");
 
-  // Fetch 15 default movies
   async function fetchMovies() {
     setLoading(true);
     setError("");
